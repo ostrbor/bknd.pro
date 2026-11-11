@@ -764,6 +764,15 @@
             display: none;
         }
 
+        .solution-split .case-video {
+            margin-top: 0;
+            align-self: start;
+        }
+
+        .case-video.case-video-square video {
+            aspect-ratio: 1 / 1;
+        }
+
         /* Results metrics */
         .metrics {
             display: grid;
@@ -1028,6 +1037,155 @@
             }
         }
 
+        /* ---- index2: header block without cards ---- */
+        .value-row {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 1.5rem 0 4rem;
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .value-item {
+            padding: 1.75rem 2.25rem 2rem;
+            border-left: 1px solid var(--line);
+        }
+
+        .value-item:first-child {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .value-item:last-child {
+            padding-right: 0;
+        }
+
+        .value-item-title {
+            font-size: 1.65rem;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .value-item p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 28ch;
+        }
+
+        .ask {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 2rem 3.5rem;
+            background: var(--accent-dark);
+            color: #ffffff;
+            padding: 3rem 3.5rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+        }
+
+        .ask h2 {
+            color: #ffffff;
+            font-size: 2.1rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            max-width: 30ch;
+        }
+
+        .ask p {
+            font-size: 1.2rem;
+            color: #dbe3f4;
+            max-width: 60ch;
+        }
+
+        .ask .email-block {
+            border: 0;
+            box-shadow: none;
+        }
+
+        .ask .email-block:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .proven-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+            gap: 2rem 4rem;
+            align-items: start;
+            margin-bottom: 2.75rem;
+        }
+
+        .proven-head h2 {
+            margin-bottom: 0;
+            max-width: 16ch;
+        }
+
+        .proven-text p {
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+
+        .proven-text p + p {
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .ask {
+                grid-template-columns: 1fr;
+                justify-items: start;
+            }
+
+            .proven-head {
+                grid-template-columns: 1fr;
+            }
+
+            .proven-head h2 {
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .value-row {
+                grid-template-columns: 1fr;
+                margin: 2.5rem 0 3rem;
+            }
+
+            .value-item,
+            .value-item:first-child,
+            .value-item:last-child {
+                padding: 1.25rem 0 1.4rem;
+                border-left: 0;
+            }
+
+            .value-item + .value-item {
+                border-top: 1px solid var(--line);
+            }
+
+            .value-item-title {
+                font-size: 1.45rem;
+            }
+
+            .value-item p {
+                max-width: none;
+            }
+
+            .ask {
+                padding: 2rem;
+                margin: 3rem 0;
+            }
+
+            .ask h2 {
+                font-size: 1.75rem;
+                max-width: none;
+            }
+
+            .ask p,
+            .proven-text p {
+                font-size: 1.1rem;
+            }
+        }
+
         /* Print styles */
         @media print {
             .hide-on-print {
@@ -1168,38 +1326,28 @@
             </p> -->
         </div>
 
-        <!-- Value Props - What matters to business owners -->
-        <div class="value-props">
-            <div class="value-prop">
-                <div class="value-prop-icon">
-                    <span class="material-symbols-outlined value-prop-icon-span">conveyor_belt</span>
-                </div>
-                <div class="value-prop-title">Less manual work</div>
-                <div class="value-prop-desc">Faster daily operations, fewer mistakes</div>
-            </div>
-            <div class="value-prop">
-                <div class="value-prop-icon">
-                    <span class="material-symbols-outlined value-prop-icon-span">support_agent</span>
-                </div>
-                <div class="value-prop-title">Quick to respond</div>
-                <div class="value-prop-desc">Talk directly to the developers who build your software</div>
-            </div>
-            <div class="value-prop value-prop-nearshore">
-                <div class="value-prop-icon">
-                    <svg class="value-prop-icon-dollar" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M16.8 7.6 C16.4 5.6 14.5 4.6 12 4.6 C9.2 4.6 7.3 5.9 7.3 8.1 C7.3 10.4 9.4 11.1 12 11.8 C14.7 12.5 17 13.3 17 15.8 C17 18.1 14.9 19.4 12 19.4 C9.2 19.4 7.3 18.3 6.9 16.2"/>
-                        <line x1="12" y1="2" x2="12" y2="22"/>
-                    </svg>
-                </div>
-                <div class="value-prop-title">Lower rates<br>than US <svg class="flag-us" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.00" width="38" height="1.54" fill="#b22234"/><rect y="3.08" width="38" height="1.54" fill="#b22234"/><rect y="6.15" width="38" height="1.54" fill="#b22234"/><rect y="9.23" width="38" height="1.54" fill="#b22234"/><rect y="12.31" width="38" height="1.54" fill="#b22234"/><rect y="15.38" width="38" height="1.54" fill="#b22234"/><rect y="18.46" width="38" height="1.54" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg> teams</div>
-                <div class="value-prop-desc">Based in Argentina, working your business hours</div>
-            </div>
-        </div>
+        <!-- What matters to business owners: one ruled row, no cards -->
+        <ul class="value-row">
+            <li class="value-item">
+                <h2 class="value-item-title">Less manual work</h2>
+                <p>Faster daily operations, fewer mistakes</p>
+            </li>
+            <li class="value-item">
+                <h2 class="value-item-title">Quick to respond</h2>
+                <p>Talk directly to the developers who build your software</p>
+            </li>
+            <li class="value-item">
+                <h2 class="value-item-title">Lower rates than US&nbsp;<svg class="flag-us" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.00" width="38" height="1.54" fill="#b22234"/><rect y="3.08" width="38" height="1.54" fill="#b22234"/><rect y="6.15" width="38" height="1.54" fill="#b22234"/><rect y="9.23" width="38" height="1.54" fill="#b22234"/><rect y="12.31" width="38" height="1.54" fill="#b22234"/><rect y="15.38" width="38" height="1.54" fill="#b22234"/><rect y="18.46" width="38" height="1.54" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg> teams</h2>
+                <p>Based in Argentina, working your business hours</p>
+            </li>
+        </ul>
 
-        <!-- CTA Section -->
-        <div class="cta-section">
-            <h2>Not sure if automation is worth it for your warehouse?</h2>
-            <p>Tell us how things work today — we’ll look at your process and suggest practical, realistic improvements.</p>
+        <!-- Ask: question on the left, email on the right -->
+        <div class="ask">
+            <div class="ask-text">
+                <h2>Not sure if automation is worth it for your warehouse?</h2>
+                <p>Tell us how things work today — we’ll look at your process and suggest practical, realistic improvements.</p>
+            </div>
             <div class="email-block" onclick="copyEmail(event)">
                 <span class="material-symbols-outlined">mail</span>
                 <span class="email-text" id="email">contact@bknd.pro</span>
@@ -1210,16 +1358,18 @@
 
         <!-- Existing components we reuse across projects -->
         <section class="capabilities">
-            <h2 style="text-align: center;">Start with proven software, not a blank page</h2>
-            <div class="proven-software-intro">
-                <p class="section-intro">
-                    We already have working components for warehouse management, fulfillment, carrier integrations,
-                    labeling, customs processing, and equipment automation.
-                </p>
-                <p class="section-intro">
-                    We adapt them to your workflow, making development faster and more affordable than building
-                    everything from scratch.
-                </p>
+            <div class="proven-head">
+                <h2>Start with proven software, not a blank page</h2>
+                <div class="proven-text">
+                    <p>
+                        We already have working components for warehouse management, fulfillment, carrier integrations,
+                        labeling, customs processing, and equipment automation.
+                    </p>
+                    <p>
+                        We adapt them to your workflow, making development faster and more affordable than building
+                        everything from scratch.
+                    </p>
+                </div>
             </div>
 
             <div class="capability-grid">
@@ -1395,6 +1545,39 @@
                 </a>
             </div>
 
+            <!-- Compliance Management -->
+            <div class="solution-card solution-split">
+                <div class="solution-text">
+                    <h2>TSA compliance management system</h2>
+                    <dl class="case-details">
+                        <div class="case-row">
+                            <dt>The problem</dt>
+                            <dd>STAs, IDs, trainings and test results were spread across Excel files, so an expired STA or a missed training could go unnoticed until an inspection.</dd>
+                        </div>
+                        <div class="case-row">
+                            <dt>What we built</dt>
+                            <dd>A web app for employees, STAs, documents and IAC/CCSF trainings.</dd>
+                        </div>
+                        <div class="case-row case-result">
+                            <dt>The result</dt>
+                            <dd>You know ahead of time when documents or trainings are about to expire, and you're always ready for an inspection.</dd>
+                        </div>
+                    </dl>
+                    <a href="https://lnkd.in/p/dZsYaC9y" class="case-link" target="_blank" rel="noopener">
+                        See publication on LinkedIn
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="case-video case-video-square">
+                    <video src="compliance/demo.mp4" poster="compliance/poster.webp"
+                           muted loop playsinline preload="none"
+                           aria-label="Demo: TSA compliance moves from spreadsheets to one system for employees, STAs, documents, trainings, inspections and reminders"></video>
+                    <button class="case-video-play" type="button" aria-label="Play the demo video">
+                        <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                    </button>
+                </div>
+            </div>
+
             <!-- Receiving Automation -->
             <div class="solution-card">
                 <h2>Automated receiving and measurements</h2>
@@ -1487,7 +1670,7 @@
                     </div>
                     <div class="case-row case-result">
                         <dt>The result</dt>
-                        <dd><a target="_blank" href="https://lnkd.in/p/dP35jjzV">Accurate automated parcel receiving with minimal manual intervention.</a></dd>
+                        <dd>Accurate automated parcel receiving with minimal manual intervention.</dd>
                     </div>
                 </dl>
                 <div class="image-gallery image-wide">
@@ -1495,6 +1678,10 @@
                         <img src="images/parcel-count-error.webp" alt="Conveyor camera frame with two detected parcels and a 2 parcels detected warning" loading="lazy">
                     </div>
                 </div>
+                <a href="https://lnkd.in/p/dP35jjzV" class="case-link" target="_blank" rel="noopener">
+                    See publication on LinkedIn
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
             </div>
 
             <!-- WhatsApp Business -->
