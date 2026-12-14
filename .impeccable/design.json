@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T15:56:33.265974+00:00",
+  "title": "Design System: BKND Software",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1917",
+        "tonalRamp": [
+          "#292624",
+          "#463e39",
+          "#625750",
+          "#7e7067",
+          "#a3978f",
+          "#c6beb9",
+          "#e1dddb",
+          "#f3f2f1"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Body Stone",
+        "canonical": "#44403c",
+        "tonalRamp": [
+          "#282625",
+          "#44403c",
+          "#5f5954",
+          "#7a736c",
+          "#9f9993",
+          "#c3bfbb",
+          "#e0dedc",
+          "#f3f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Stone",
+        "canonical": "#78716c",
+        "tonalRamp": [
+          "#282625",
+          "#433f3c",
+          "#5e5855",
+          "#79726d",
+          "#9e9894",
+          "#c3bfbc",
+          "#e0dedc",
+          "#f3f2f2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e7e1d8",
+        "tonalRamp": [
+          "#2d2820",
+          "#4f4331",
+          "#6e5d44",
+          "#8e7857",
+          "#b19e81",
+          "#cec2b0",
+          "#e6dfd6",
+          "#f4f3f0"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#d6cec2",
+        "tonalRamp": [
+          "#2c2721",
+          "#4c4233",
+          "#6b5d48",
+          "#89775c",
+          "#ad9d85",
+          "#ccc2b3",
+          "#e4dfd7",
+          "#f4f3f0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fbf9f6",
+        "tonalRamp": [
+          "#31281c",
+          "#584527",
+          "#7c6037",
+          "#9f7c47",
+          "#c0a172",
+          "#d8c4a7",
+          "#ebe0d1",
+          "#f6f3ef"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "#f5f1eb",
+        "tonalRamp": [
+          "#2f281d",
+          "#55442a",
+          "#775f3b",
+          "#997a4c",
+          "#bba077",
+          "#d5c3aa",
+          "#e9e0d3",
+          "#f5f3ef"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#999999",
+          "#bfbfbf",
+          "#dedede",
+          "#f2f2f2"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Dispatch Blue",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#121d3b",
+          "#0f2970",
+          "#15399d",
+          "#1b49ca",
+          "#4b74e7",
+          "#8fa8f0",
+          "#c5d2f7",
+          "#ebeff9"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Night Shift Blue",
+        "canonical": "#1e3a8a",
+        "tonalRamp": [
+          "#151e37",
+          "#172c69",
+          "#203e93",
+          "#294fbd",
+          "#5779db",
+          "#96ace8",
+          "#c9d4f3",
+          "#edeff8"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Blue Tint",
+        "canonical": "#eef2fb",
+        "tonalRamp": [
+          "#162037",
+          "#183167",
+          "#224490",
+          "#2c57ba",
+          "#5a81d8",
+          "#98b0e7",
+          "#c9d6f2",
+          "#edf0f8"
+        ]
+      },
+      "on-accent-muted": {
+        "role": "primary",
+        "displayName": "On-Blue Text",
+        "canonical": "#dbe3f4",
+        "tonalRamp": [
+          "#182134",
+          "#1e3462",
+          "#2a4889",
+          "#365db0",
+          "#6385cf",
+          "#9db3e1",
+          "#ccd8ef",
+          "#eef1f7"
+        ]
+      },
+      "warm": {
+        "role": "secondary",
+        "displayName": "Amber Ledger",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#3e230e",
+          "#793806",
+          "#aa4e08",
+          "#db650b",
+          "#f58d3d",
+          "#f9b786",
+          "#fcdac0",
+          "#faf1ea"
+        ]
+      },
+      "warm-soft": {
+        "role": "secondary",
+        "displayName": "Amber Wash",
+        "canonical": "#fbf1e4",
+        "tonalRamp": [
+          "#3a2912",
+          "#6f4610",
+          "#9b6217",
+          "#c87e1e",
+          "#e5a34d",
+          "#efc590",
+          "#f6e1c5",
+          "#f9f3ec"
+        ]
+      },
+      "warm-line": {
+        "role": "secondary",
+        "displayName": "Amber Rule",
+        "canonical": "#f0e2cf",
+        "tonalRamp": [
+          "#342818",
+          "#61451e",
+          "#88602b",
+          "#af7c37",
+          "#cea164",
+          "#e1c49e",
+          "#efe0cc",
+          "#f7f3ee"
+        ]
+      },
+      "green": {
+        "role": "status",
+        "displayName": "Signal Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#133921",
+          "#126e34",
+          "#199949",
+          "#20c55e",
+          "#50e287",
+          "#91edb4",
+          "#c6f6d8",
+          "#ecf9f1"
+        ]
+      },
+      "warm-deep": {
+        "role": "secondary",
+        "displayName": "Deep Amber",
+        "canonical": "#9a4a0b",
+        "tonalRamp": [
+          "#3a1c05",
+          "#5c2c07",
+          "#7d3c0a",
+          "#9a4a0b",
+          "#c9620f",
+          "#ef8a3c",
+          "#f7bf93",
+          "#fcebdd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "headline-case": {
+        "displayName": "Headline Case",
+        "purpose": "Case-study card titles."
+      },
+      "title-serif": {
+        "displayName": "Title Serif",
+        "purpose": "Value-row item titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Capability, trust and case-row dt labels."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero subtitle and section intros."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and case-row dd."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows and small meta (WMS page)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest-hairline",
+        "value": "0 1px 2px rgba(28,25,23,0.04)",
+        "purpose": "Resting capability cards, trust icons."
+      },
+      {
+        "name": "rest-case",
+        "value": "0 1px 2px rgba(28,25,23,0.04), 0 8px 24px rgba(28,25,23,0.04)",
+        "purpose": "Resting case cards and WMS panels."
+      },
+      {
+        "name": "hover-card",
+        "value": "0 8px 20px rgba(28,25,23,0.06)",
+        "purpose": "Card hover."
+      },
+      {
+        "name": "photo-rest",
+        "value": "0 6px 20px rgba(28,25,23,0.08)",
+        "purpose": "Photos at rest."
+      },
+      {
+        "name": "photo-hover",
+        "value": "0 14px 32px rgba(28,25,23,0.14)",
+        "purpose": "Photos on hover."
+      },
+      {
+        "name": "play-disc",
+        "value": "0 10px 30px rgba(29,78,216,0.4)",
+        "purpose": "Blue video play disc only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Email block, photos, play disc."
+      },
+      {
+        "name": "ease-drop",
+        "value": "cubic-bezier(0.3, 1.4, 0.5, 1)",
+        "purpose": "Icon box drop with slight overshoot."
+      },
+      {
+        "name": "duration-fast",
+        "value": "0.2s",
+        "purpose": "Links, courier tiles."
+      },
+      {
+        "name": "duration-base",
+        "value": "0.3s",
+        "purpose": "Card borders and shadows."
+      },
+      {
+        "name": "duration-media",
+        "value": "0.4s",
+        "purpose": "Photo and play-disc transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "600px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "md-lg",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Email Block",
+      "kind": "button",
+      "refersTo": "email-block",
+      "description": "The single call to action: the address opens a new email; a separate tinted button copies it.",
+      "html": "<div class=\"ds-email\"><a class=\"ds-email-link\" href=\"mailto:contact@bknd.pro\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 20q-.8 0-1.4-.6T2 18V6q0-.8.6-1.4T4 4h16q.8 0 1.4.6T22 6v12q0 .8-.6 1.4T20 20H4Zm8-7L4 8v10h16V8l-8 5Zm0-2 8-5H4l8 5Z\"/></svg><span>contact@bknd.pro</span></a><button class=\"ds-copy\" type=\"button\" aria-label=\"Copy email address\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 18q-.8 0-1.4-.6T7 16V4q0-.8.6-1.4T9 2h9q.8 0 1.4.6T20 4v12q0 .8-.6 1.4T18 18H9Zm0-2h9V4H9v12Zm-4 6q-.8 0-1.4-.6T3 20V6h2v14h11v2H5Z\"/></svg></button></div>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--warm-deep:#9a4a0b;--green:#15803d;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-email{display:inline-flex;align-items:stretch;background:var(--card);border-radius:14px;box-shadow:0 8px 16px rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s cubic-bezier(.4,0,.2,1)}.ds-email:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.22)}.ds-email-link{display:inline-flex;align-items:center;gap:14px;padding:18px 20px 18px 28px;font:600 1.35rem Inter,sans-serif;color:var(--ink);text-decoration:none;border-radius:14px 0 0 14px}.ds-email-link svg{color:var(--accent)}.ds-email-link:hover{color:var(--accent-dark)}.ds-copy{display:flex;align-items:center;justify-content:center;min-width:56px;padding:0 16px;border:0;border-radius:0 14px 14px 0;background:var(--accent-soft);color:var(--accent);cursor:pointer;transition:background-color .2s,color .2s}.ds-copy:hover{background:#e3e9f8;color:var(--accent-dark)}.ds-email-link:focus-visible,.ds-copy:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.ds-copy:active{color:var(--green)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Blue filled button used on the WMS page.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 20q-.8 0-1.4-.6T2 18V6q0-.8.6-1.4T4 4h16q.8 0 1.4.6T22 6v12q0 .8-.6 1.4T20 20H4Zm8-7L4 8v10h16V8l-8 5Zm0-2 8-5H4l8 5Z\"/></svg><span>Contact us</span></a>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-btn{display:inline-flex;align-items:center;gap:.5rem;padding:14px 26px;background:var(--accent);color:#fff;border-radius:12px;font:600 1.05rem Inter,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(29,78,216,.22);transition:background .2s,box-shadow .2s}.ds-btn:hover{background:var(--accent-dark);box-shadow:0 8px 20px rgba(29,78,216,.28)}.ds-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.ds-btn:active{box-shadow:none}"
+    },
+    {
+      "name": "Value Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Ledger header: three columns under a 2px ink rule.",
+      "html": "<ul class=\"ds-vrow\"><li><h3>Less manual work</h3><p>Faster daily operations, fewer mistakes</p></li><li><h3>Quick to respond</h3><p>Talk directly to the developers who build your software</p></li><li><h3>Lower rates than US teams</h3><p>Based in Argentina, working your business hours</p></li></ul>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-vrow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);background:var(--paper)}.ds-vrow li{padding:1.75rem 2rem 2rem;border-left:1px solid var(--line)}.ds-vrow li:first-child{border-left:0}.ds-vrow h3{font:600 1.65rem/1.2 var(--serif);color:var(--ink);margin:0 0 .6rem}.ds-vrow p{margin:0;font-size:1.1rem;line-height:1.6;max-width:28ch}"
+    },
+    {
+      "name": "Case-Study Card",
+      "kind": "card",
+      "refersTo": "case-card",
+      "description": "Problem / what we built / result ledger rows in a white card.",
+      "html": "<article class=\"ds-case\"><h2>Shipping label automation</h2><dl><div class=\"ds-row\"><dt>The problem</dt><dd>Creating shipping labels manually through carrier websites wastes time and causes mistakes.</dd></div><div class=\"ds-row\"><dt>What we built</dt><dd>We connected carriers directly via API and automated label creation.</dd></div><div class=\"ds-row ds-res\"><dt>The result</dt><dd>Shipping became faster, more predictable, and less dependent on manual work.</dd></div></dl></article>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-case{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3rem;box-shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px rgba(28,25,23,.04)}.ds-case h2{font:600 1.9rem/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:0 0 1.25rem}.ds-case dl{margin:0}.ds-row{display:grid;grid-template-columns:220px 1fr;gap:.25rem 2.5rem;padding:1.25rem 0;border-top:1px solid var(--line)}.ds-row dt{font:700 1.2rem/1.55 Inter,sans-serif;color:var(--ink)}.ds-row dd{margin:0;font-size:1.2rem;line-height:1.55}.ds-res dt{color:var(--warm)}.ds-res dd{font-weight:600;color:var(--ink)}"
+    },
+    {
+      "name": "Ask Panel",
+      "kind": "custom",
+      "refersTo": "ask-panel",
+      "description": "Night Shift Blue contact panel with the email block.",
+      "html": "<div class=\"ds-ask\"><div><h2>Not sure if automation is worth it for your warehouse?</h2><p>Tell us how things work today — we’ll look at your process and suggest practical, realistic improvements.</p></div><button class=\"ds-e\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 20q-.8 0-1.4-.6T2 18V6q0-.8.6-1.4T4 4h16q.8 0 1.4.6T22 6v12q0 .8-.6 1.4T20 20H4Zm8-7L4 8v10h16V8l-8 5Zm0-2 8-5H4l8 5Z\"/></svg><span>contact@bknd.pro</span></button></div>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem 3.5rem;background:var(--accent-dark);color:#fff;padding:3rem 3.5rem;border-radius:20px}.ds-ask h2{font:600 2.1rem/1.2 var(--serif);color:#fff;margin:0 0 .75rem;max-width:30ch}.ds-ask p{margin:0;font-size:1.2rem;color:#dbe3f4}.ds-e{display:inline-flex;align-items:center;gap:12px;padding:18px 32px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:600 1.35rem Inter,sans-serif;cursor:pointer;transition:box-shadow .3s,transform .3s}.ds-e:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}.ds-e:focus-visible{outline:3px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Capability Row",
+      "kind": "custom",
+      "refersTo": "capability-row",
+      "description": "Ruled four-column row of proven components; line-art icon with no tile.",
+      "html": "<ul class=\"ds-caprow\"><li><svg viewBox=\"0 0 40 40\"><rect x=\"6\" y=\"12\" width=\"28\" height=\"22\" rx=\"2\"/><path d=\"M6 12 20 5l14 7\"/><rect class=\"w\" x=\"14\" y=\"22\" width=\"12\" height=\"12\"/></svg><h3>WMS &amp; Fulfillment</h3><p>Receiving, inventory, picking, packing, and client workflows.</p></li><li><svg viewBox=\"0 0 40 40\"><rect x=\"4\" y=\"10\" width=\"20\" height=\"17\" rx=\"2\"/><path d=\"M24 15h7l5 6v6H24Z\"/><circle class=\"w\" cx=\"11\" cy=\"30\" r=\"3.5\"/><circle class=\"w\" cx=\"30\" cy=\"30\" r=\"3.5\"/></svg><h3>Carrier &amp; Customs Integrations</h3><p>Shipping labels, tracking, shipment data, and customs workflows.</p></li></ul>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--warm-deep:#9a4a0b;--green:#15803d;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-caprow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}.ds-caprow li{padding:1.75rem 1.75rem 2rem;border-left:1px solid var(--line)}.ds-caprow li:first-child{padding-left:0;border-left:0}.ds-caprow svg{width:48px;height:48px;margin-bottom:1rem;fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ds-caprow .w{stroke:var(--warm);fill:var(--warm-soft)}.ds-caprow h3{font:700 1.125rem/1.4 Inter,sans-serif;color:var(--ink);margin:0 0 .4rem}.ds-caprow p{margin:0;font-size:1rem;line-height:1.6}"
+    },
+    {
+      "name": "Courier Tile",
+      "kind": "card",
+      "refersTo": "courier-tile",
+      "description": "Paper tile holding a carrier logo.",
+      "html": "<div class=\"ds-cour\"><span>USPS</span></div>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-cour{display:flex;align-items:center;justify-content:center;height:76px;width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font:800 1.2rem Inter,sans-serif;color:var(--ink);transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}.ds-cour:hover{background:var(--card);border-color:var(--line-strong);box-shadow:0 6px 18px rgba(28,25,23,.07);transform:translateY(-2px)}"
+    },
+    {
+      "name": "Case Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Bold blue text link with trailing arrow.",
+      "html": "<a class=\"ds-link\" href=\"#\">See publication on LinkedIn <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 20-1.4-1.4 5.6-5.6H4v-2h12.2l-5.6-5.6L12 4l8 8-8 8Z\"/></svg></a>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-link{display:inline-flex;align-items:center;gap:.4rem;font:600 1.2rem Inter,sans-serif;color:var(--accent);text-decoration:none;transition:color .2s}.ds-link:hover{color:var(--accent-dark)}.ds-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}.ds-link:active{color:var(--ink)}"
+    },
+    {
+      "name": "Hero Point Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill chip listing WMS benefits.",
+      "html": "<span class=\"ds-chip\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"#15803d\"><path d=\"m10.6 16.6 7-7-1.4-1.4-5.6 5.6-2.8-2.8-1.4 1.4 4.2 4.2ZM12 22q-2.1 0-3.9-.8t-3.2-2.1q-1.3-1.4-2.1-3.2T2 12q0-2.1.8-3.9t2.1-3.2Q6.3 3.6 8.1 2.8T12 2q2.1 0 3.9.8t3.2 2.1q1.4 1.4 2.1 3.2T22 12q0 2.1-.8 3.9t-2.1 3.2q-1.4 1.4-3.2 2.1T12 22Z\"/></svg>Replace spreadsheets</span>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:999px;font:500 1rem Inter,sans-serif;color:var(--ink);box-shadow:0 1px 2px rgba(28,25,23,.04)}"
+    },
+    {
+      "name": "Founders Block",
+      "kind": "custom",
+      "refersTo": "founder-portrait",
+      "description": "Who we are: first-name portraits beside the section heading, on Amber Wash.",
+      "html": "<div class=\"ds-about\"><div class=\"ds-founders\"><figure><div class=\"ds-ph\">A</div><figcaption>Artem</figcaption></figure><figure><div class=\"ds-ph\">B</div><figcaption>Boris</figcaption></figure></div><div><h2>Who we are and how we work</h2><p>We’re developers who grew up inside a working logistics business.</p><p class=\"ds-line\">We write the code and pick up the phone.</p></div></div>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--warm-deep:#9a4a0b;--green:#15803d;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2rem 3rem;align-items:center;background:var(--warm-soft);border:1px solid #f0e2cf;border-radius:20px;padding:3rem}.ds-founders{display:flex;gap:1.25rem}.ds-founders figure{margin:0}.ds-ph{width:148px;height:148px;border-radius:14px;border:1px solid #f0e2cf;background:#efe3d2;display:flex;align-items:center;justify-content:center;font:600 3rem var(--serif);color:var(--warm)}.ds-founders figcaption{margin-top:.6rem;font-weight:700;color:var(--ink);font-size:1.1rem}.ds-about h2{font:600 2.4rem/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:0 0 .75rem}.ds-about p{margin:0;font-size:1.2rem;line-height:1.6}.ds-line{margin-top:.75rem!important;font-weight:600;color:var(--warm-deep)}"
+    },
+    {
+      "name": "Case Index",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Ruled two-column jump list of the case titles.",
+      "html": "<nav class=\"ds-idx\"><ol><li><a href=\"#\">Shipping label automation</a></li><li><a href=\"#\">Custom warehouse management system</a></li><li><a href=\"#\">TSA compliance management system</a></li><li><a href=\"#\">Machine vision for parcel counting</a></li></ol></nav>",
+      "css": ":host{--ink:#1c1917;--text:#44403c;--line:#e7e1d8;--line-strong:#d6cec2;--paper:#fbf9f6;--card:#fff;--accent:#1d4ed8;--accent-dark:#1e3a8a;--accent-soft:#eef2fb;--warm:#b45309;--warm-soft:#fbf1e4;--warm-deep:#9a4a0b;--green:#15803d;--serif:'Source Serif 4',Georgia,serif;font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text)}.ds-idx ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.5rem;border-top:1px solid var(--line)}.ds-idx li{border-bottom:1px solid var(--line)}.ds-idx a{display:flex;align-items:center;min-height:48px;font:600 1.05rem Inter,sans-serif;color:var(--accent);text-decoration:none;transition:color .2s}.ds-idx a:hover{color:var(--accent-dark)}.ds-idx a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}.ds-idx a:active{color:var(--ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shop-Floor Ledger",
+    "overview": "The site reads like a well-kept operations logbook, written by people who work on the warehouse floor. It is warm, plain and orderly. Information sits in ruled rows, every case is entered as *problem → what we built → result*, and nothing is decorated beyond what helps a warehouse owner judge whether these two developers can be trusted. The warmth comes from the paper-toned background and the serif voice in the headlines. The order comes from hairline rules, consistent row grids, and one blue reserved for the things you can act on.\n\nThe ledger is honest in what it shows. Real equipment photos, real carrier logos and real demo recordings carry the persuasion. The visual system supports them and never competes with them. Motion is small and mechanical: a dock door rolls up, a parcel rides a belt under a camera, and it only plays when you hover.\n\nThe site rejects four looks. Generic SaaS gradients: purple-to-blue washes, gradient text, glassy heroes, metric tiles. The enterprise logistics corporation: stock trucks and handshakes, heavy corporate navy. The dev-agency dark mode: black backgrounds, neon accents, terminal styling. Card-everything grids, where every piece of content is boxed in an identical rounded card.",
+    "keyCharacteristics": [
+      "Warm off-white paper, never pure white, as the page ground",
+      "Serif headlines (Source Serif 4) over a neutral sans body (Inter)",
+      "One action blue; amber marks results and the human side",
+      "Ruled rows and hairlines rather than boxes; cards only for case studies and media",
+      "Real photos and recordings as the evidence; icons are drawn line art in the accent color",
+      "Small, mechanical, hover-only motion that respects reduced motion"
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"you can act on this\" (a link, a play button, the contact panel). Never use it for decoration or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Marks Outcomes Rule",
+        "body": "Amber marks results and the people behind the work. It never competes with blue for a call to action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper, Not White Rule",
+        "body": "The page ground is always Paper (#fbf9f6). Pure white is kept for surfaces that sit on top of it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks, Sans Works Rule",
+        "body": "The serif is only for headings: something said to the reader. Labels, data, rows and UI are always in Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Generous Body Rule",
+        "body": "Running text stays at 1.1rem or larger, and 1.2rem in case rows. These readers are judging a vendor, not skimming a feed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ledger Over Boxes Rule",
+        "body": "Group content with rules and rows first. A card is only justified when the content is a self-contained case or wraps media.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every page on Paper (#fbf9f6) and keep pure white for surfaces placed on it.",
+      "Do write headings in Source Serif 4 600 and everything else in Inter.",
+      "Do present work as ruled `dt`/`dd` rows: *The problem / What we built / The result*, with the result label in Amber Ledger (#b45309).",
+      "Do use real photos, real carrier logos and real screen recordings as the evidence.",
+      "Do keep icon motion mechanical, hover-triggered and disabled under `prefers-reduced-motion`.",
+      "Do keep the email block as the single call to action, and repeat it at the top and bottom. The address opens a new email; copying is a separate button.",
+      "Do show Artem and Boris by name and photo wherever the page asks the visitor to write.",
+      "Do use a real `<button>` or `<a>` for anything clickable, with a visible 3px Dispatch Blue focus outline."
+    ],
+    "donts": [
+      "Don't use purple/blue gradients, gradient text, glass effects or metric tiles.",
+      "Don't look like an enterprise logistics corporation: no stock trucks, handshakes or heavy corporate navy everywhere.",
+      "Don't go dark-mode dev agency: no black grounds, neon accents or terminal styling.",
+      "Don't box every piece of content in identical rounded cards. Reach for rules and rows first.",
+      "Don't use Dispatch Blue (#1d4ed8) for decoration, or amber for calls to action.",
+      "Don't invent metrics, client logos or testimonials to fill the layout.",
+      "Don't put a one-sided border on a rounded box, even as a divider; use a tint or a full border.",
+      "Don't put an eyebrow or kicker label above a heading."
+    ]
+  }
+}

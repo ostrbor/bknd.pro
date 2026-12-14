@@ -6,81 +6,113 @@
     <link rel="icon" type="image/png" href="images/logo/logo7.png">
     <title>BKND Software — Warehouse Automation Software</title>
     <meta name="description" content="We build and support software that automates warehouse operations: WMS, carrier integrations, labeling, and equipment automation.">
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+    <!-- Only the glyphs the page uses; icon_names must stay in alphabetical order -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_forward,check,close,content_copy,mail,pause,play_arrow,zoom_in&display=block"/>
     <script type="text/javascript">
-        let copyPressed = false;
+        // Copy the address next to the mailto link. Report success only when the copy really happened.
+        function copyEmail(button) {
+            const wrap = button.closest('.email-block');
+            const status = wrap.querySelector('.copy-status');
+            const icon = button.querySelector('.material-symbols-outlined');
+            const email = 'contact@bknd.pro';
 
-        function copyEmail(event) {
-            if (copyPressed) {
-                return
+            function report(ok) {
+                clearTimeout(wrap._copyTimer);
+                wrap.classList.remove('copy-ok', 'copy-failed');
+                wrap.classList.add(ok ? 'copy-ok' : 'copy-failed');
+                status.textContent = ok ? 'Copied' : 'Press Ctrl+C (⌘C) to copy';
+                icon.textContent = ok ? 'check' : 'content_copy';
+                if (!ok) {
+                    const range = document.createRange();
+                    range.selectNodeContents(wrap.querySelector('.email-text'));
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
+                wrap._copyTimer = setTimeout(function () {
+                    wrap.classList.remove('copy-ok', 'copy-failed');
+                    status.textContent = '';
+                    icon.textContent = 'content_copy';
+                }, ok ? 1600 : 4000);
             }
-            copyPressed = true
 
-            const email = 'contact@bknd.pro'
-
-            const textArea = document.createElement('textarea');
-            textArea.value = email;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-
-            const copyBtn = event.currentTarget.querySelector('.copy-btn');
-            const copyBtnInnerHTML = copyBtn.innerHTML
-            copyBtn.innerHTML = `<span class="material-symbols-outlined copied-btn">check</span>`;
-
-            const emailBlock = event.currentTarget;
-            emailBlock.classList.add('show-copied');
-            setTimeout(() => emailBlock.classList.remove('show-copied'), 1200);
-
-            setTimeout(() => {
-                copyBtn.innerHTML = copyBtnInnerHTML;
-                copyPressed = false
-            }, 2000);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email).then(function () { report(true); }, function () { report(false); });
+            } else {
+                report(false);
+            }
         }
 
-        // Lightbox functionality
-        function openLightbox(imgSrc, imgAlt) {
+        // Lightbox: a modal dialog that takes focus, keeps it, and gives it back
+        let lightboxOpener = null;
+
+        function openLightbox(opener) {
             const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            lightboxImg.src = imgSrc;
-            lightboxImg.alt = imgAlt;
-            lightbox.classList.add('active');
+            const img = document.getElementById('lightbox-img');
+            lightboxOpener = opener;
+            img.src = opener.dataset.full;
+            img.alt = opener.dataset.caption;
+            lightbox.hidden = false;
             document.body.style.overflow = 'hidden';
+            // Focus once the dialog is visible; a visibility:hidden element can't take focus
+            requestAnimationFrame(function () {
+                lightbox.classList.add('active');
+                lightbox.querySelector('.lightbox-close').focus();
+            });
         }
 
         function closeLightbox() {
             const lightbox = document.getElementById('lightbox');
+            if (lightbox.hidden) return;
             lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
+            setTimeout(function () { lightbox.hidden = true; }, 300);
+            if (lightboxOpener) lightboxOpener.focus();
+            lightboxOpener = null;
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            // Close lightbox on escape key
+            const lightbox = document.getElementById('lightbox');
+
+            document.querySelectorAll('[data-full]').forEach(function (opener) {
+                opener.addEventListener('click', function () { openLightbox(opener); });
+            });
+
+            lightbox.addEventListener('click', function (e) {
+                if (e.target !== document.getElementById('lightbox-img')) closeLightbox();
+            });
+
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeLightbox();
+                if (lightbox.hidden) return;
+                if (e.key === 'Escape') closeLightbox();
+                // The close button is the only control inside the dialog, so Tab stays on it
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    lightbox.querySelector('.lightbox-close').focus();
                 }
             });
 
-            // Inline video demos: click to play, click again to pause
+            // Inline video demos: one button plays and pauses; it stays reachable while playing
             document.querySelectorAll('.case-video').forEach(function(frame) {
                 const video = frame.querySelector('video');
-                frame.querySelector('.case-video-play').addEventListener('click', function() {
-                    video.play();
-                });
-                video.addEventListener('click', function() {
-                    video.paused ? video.play() : video.pause();
-                });
+                const button = frame.querySelector('.case-video-play');
+                const icon = button.querySelector('.material-symbols-outlined');
+                const toggle = function () { video.paused ? video.play() : video.pause(); };
+                button.addEventListener('click', toggle);
+                video.addEventListener('click', toggle);
                 video.addEventListener('play', function() {
                     frame.classList.add('playing');
+                    icon.textContent = 'pause';
+                    button.setAttribute('aria-label', 'Pause the demo video');
                 });
                 video.addEventListener('pause', function() {
                     frame.classList.remove('playing');
+                    icon.textContent = 'play_arrow';
+                    button.setAttribute('aria-label', 'Play the demo video');
                 });
             });
         });
@@ -104,6 +136,8 @@
             --accent-soft: #eef2fb;
             --warm: #b45309;
             --warm-soft: #fbf1e4;
+            --green: #15803d;
+            --warm-deep: #9a4a0b;
             --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
         }
 
@@ -148,13 +182,6 @@
             text-align: center;
         }
 
-        .hero-logo {
-            display: block;
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 2rem;
-        }
-
         h1 {
             font-family: var(--serif);
             font-size: 3.75rem;
@@ -175,81 +202,6 @@
             margin: 0 auto 2rem;
         }
 
-        /* Value Props - What business owners care about */
-        .value-props {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1040px;
-            margin: 3rem auto;
-        }
-
-        .value-prop {
-            background: var(--card);
-            padding: 2rem;
-            border-radius: 16px;
-            border: 1px solid var(--line);
-            text-align: center;
-            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
-            transition: box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .value-prop:hover {
-            border-color: #d6cec2;
-            box-shadow: 0 10px 24px rgba(28, 25, 23, 0.06);
-        }
-
-        .value-prop-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 1.25rem;
-            border-radius: 50%;
-            background: var(--accent-soft);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .value-prop-icon-span {
-            font-size: 32px;
-        }
-
-        /* Drawn $ so the bar is full height and as thick as the S */
-        .value-prop-icon-dollar {
-            width: 32px;
-            height: 32px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2.2;
-            stroke-linecap: round;
-        }
-
-        .value-prop-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
-        }
-
-        .value-prop-desc {
-            color: var(--text);
-            font-size: 1.075rem;
-        }
-
-        /* Argentina / nearshore signal: flag-striped card */
-        .value-prop-nearshore {
-            /* Fixed-height flag stripes so wrapping text never runs into them */
-            background: linear-gradient(to bottom,
-                #a9cdee 0 12px, var(--card) 12px calc(100% - 12px), #a9cdee calc(100% - 12px));
-            border-color: #c9dcef;
-        }
-
-        .value-prop-nearshore:hover {
-            border-color: #a9c6e4;
-        }
-
-
         .flag-us {
             display: inline-block;
             width: 1.15em;
@@ -261,19 +213,7 @@
             box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.12);
         }
 
-
-
         /* CTA Section */
-        .cta-section {
-            background:
-                radial-gradient(circle 420px at 100% 0%, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0) 70%) no-repeat,
-                linear-gradient(135deg, #1e3a8a 0%, #1c2f5e 100%);
-            padding: 3.5rem 3rem;
-            border-radius: 20px;
-            text-align: center;
-            margin: 4rem 0;
-            color: white;
-        }
 
         .cta-section h2 {
             font-size: 2.4rem;
@@ -286,111 +226,6 @@
             font-size: 1.25rem;
             margin-bottom: 2rem;
             color: #dbe3f4;
-        }
-
-        .email-block {
-            display: inline-flex;
-            align-items: center;
-            gap: 15px;
-            padding: 18px 32px;
-            background: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 14px;
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--ink);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-        }
-
-        .email-block:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .email-text {
-            color: var(--ink);
-        }
-
-        .copy-btn {
-            color: var(--accent);
-            transition: all 0.2s;
-        }
-
-        .email-block:hover .copy-btn {
-            color: var(--accent-dark);
-        }
-
-        .copied-btn {
-            color: #10b981 !important;
-        }
-
-        /* Existing components - accented intro + compact card grid */
-        .proven-software-intro {
-            max-width: 820px;
-            margin: 28px auto 36px;
-            padding: 4px 0 4px 24px;
-            border-left: 3px solid var(--warm);
-            text-align: left;
-        }
-
-        /* reuse .section-intro typography, drop its centering and spacing */
-        .proven-software-intro .section-intro {
-            max-width: none;
-            margin: 0;
-            text-align: left;
-        }
-
-        .proven-software-intro .section-intro + .section-intro {
-            margin-top: 14px;
-        }
-
-        .capability-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-        }
-
-        .capability-card {
-            background: var(--card);
-            padding: 1.5rem;
-            border-radius: 14px;
-            border: 1px solid var(--line);
-            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
-            transition: box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .capability-card:hover {
-            border-color: #d6cec2;
-            box-shadow: 0 8px 20px rgba(28, 25, 23, 0.06);
-        }
-
-        .capability-icon {
-            width: 56px;
-            height: 56px;
-            margin-bottom: 1rem;
-            border-radius: 14px;
-            background: var(--accent-soft);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.3s;
-        }
-
-        .capability-card:hover .capability-icon {
-            background: #e3e9f8;
-        }
-
-        .capability-icon svg {
-            width: 40px;
-            height: 40px;
-            overflow: visible;
-            fill: none;
-            stroke: var(--accent);
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
         }
 
         .capability-icon .fill-card { fill: var(--card); }
@@ -407,7 +242,7 @@
         /* Animations stay attached and only pause off hover,
            so leaving a card freezes it and hovering again resumes from that frame */
         .capability-icon svg * { animation-play-state: paused !important; }
-        .capability-card:hover .capability-icon svg * { animation-play-state: running !important; }
+        .capability:hover .capability-icon svg * { animation-play-state: running !important; }
 
         /* WMS: dock door rolls up, then boxes drop in and stack (plays once) */
         .ic-door { transform-origin: 50% 0%; animation: ic-roll 0.35s ease-out forwards; }
@@ -425,7 +260,7 @@
         .ic-truck { animation: ic-bob 0.4s ease-in-out infinite alternate; }
         .ic-wheel { animation: ic-spin 0.5s linear infinite; }
         .ic-speed line { stroke-dasharray: 3 3; opacity: 0; transition: opacity 0.3s; animation: ic-stream 0.4s linear infinite; }
-        .capability-card:hover .ic-speed line { opacity: 1; }
+        .capability:hover .ic-speed line { opacity: 1; }
         @keyframes ic-bob { to { transform: translate(1px, -0.8px); } }
         @keyframes ic-spin { to { transform: rotate(360deg); } }
         @keyframes ic-stream { to { stroke-dashoffset: 6; } }
@@ -470,31 +305,6 @@
             .capability-icon svg * { animation: none !important; transition: none !important; }
         }
 
-        .capability-card h3 {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
-            line-height: 1.4;
-        }
-
-        .capability-card p {
-            color: var(--text);
-            font-size: 1rem;
-        }
-
-        @media (max-width: 1024px) {
-            .capability-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .proven-software-intro {
-                padding-left: 16px;
-            }
-        }
-
         /* Problem/Solution Cards */
         h2 {
             font-family: var(--serif);
@@ -528,11 +338,6 @@
             border: 1px solid var(--line);
             box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.04);
             margin-bottom: 2rem;
-        }
-
-        .solution-card h2 {
-            font-size: 1.9rem;
-            margin-bottom: 1.25rem;
         }
 
         /* Case details: plain rows in the spirit of the GOV.UK summary list */
@@ -760,10 +565,6 @@
             outline-offset: -3px;
         }
 
-        .case-video.playing .case-video-play {
-            display: none;
-        }
-
         .solution-split .case-video {
             margin-top: 0;
             align-self: start;
@@ -771,38 +572,6 @@
 
         .case-video.case-video-square video {
             aspect-ratio: 1 / 1;
-        }
-
-        /* Results metrics */
-        .metrics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .metric {
-            text-align: center;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.03) 0%, rgba(139, 92, 246, 0.03) 100%);
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .metric-value {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .metric-label {
-            color: #475569;
-            font-size: 0.95rem;
-            font-weight: 500;
         }
 
         /* Courier logos */
@@ -851,53 +620,6 @@
                 height: 64px;
                 padding: 0 0.75rem;
             }
-        }
-
-        /* Trust section */
-        .trust-section {
-            background: var(--warm-soft);
-            padding: 3.5rem 3rem;
-            border-radius: 20px;
-            border: 1px solid #f0e2cf;
-        }
-
-        .trust-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .trust-item {
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .trust-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: var(--warm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
-        }
-
-        .trust-content h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 0.4rem;
-        }
-
-        .trust-content p {
-            color: var(--text);
-            font-size: 1.125rem;
-            line-height: 1.6;
         }
 
         /* Lightbox */
@@ -971,8 +693,6 @@
             color: var(--accent-dark);
         }
 
-
-
         /* Responsive */
         @media (max-width: 768px) {
             .hero {
@@ -1006,10 +726,6 @@
                 font-size: 32px;
             }
 
-            .capability-grid {
-                grid-template-columns: 1fr;
-            }
-
             .case-row dt,
             .case-row dd {
                 font-size: 1.1rem;
@@ -1019,17 +735,8 @@
                 margin: 3rem 0;
             }
 
-            .email-block {
-                font-size: 1.1rem;
-                padding: 14px 20px;
-            }
-
             .container {
                 padding: 0 1rem;
-            }
-
-            .cta-section {
-                padding: 2rem;
             }
 
             .cta-section h2 {
@@ -1097,15 +804,6 @@
             font-size: 1.2rem;
             color: #dbe3f4;
             max-width: 60ch;
-        }
-
-        .ask .email-block {
-            border: 0;
-            box-shadow: none;
-        }
-
-        .ask .email-block:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
         }
 
         .proven-head {
@@ -1201,42 +899,6 @@
             }
         }
 
-        .email-block {
-            position: relative; /* important for tooltip positioning */
-        }
-
-        .copy-tooltip {
-            position: absolute;
-            right: 14px;
-            top: -10px;
-            transform: translateY(-100%);
-            background: rgba(15, 23, 42, 0.92);
-            color: white;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 6px 10px;
-            border-radius: 10px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.18s ease, transform 0.18s ease;
-            white-space: nowrap;
-        }
-
-        .copy-tooltip::after {
-            content: "";
-            position: absolute;
-            right: 18px;
-            bottom: -6px;
-            border-width: 6px 6px 0 6px;
-            border-style: solid;
-            border-color: rgba(15, 23, 42, 0.92) transparent transparent transparent;
-        }
-
-        .email-block.show-copied .copy-tooltip {
-            opacity: 1;
-            transform: translateY(-110%);
-        }
-
         /* Footer */
         .site-footer {
             border-top: 1px solid var(--line);
@@ -1282,7 +944,7 @@
         }
 
         .footer-note {
-            color: var(--muted);
+            color: var(--text);
             font-size: 0.95rem;
         }
 
@@ -1298,46 +960,420 @@
                 gap: 1rem;
             }
         }
+
+        /* ---- Critique pass: shared base ---- */
+        h1, h2, h3 { text-wrap: balance; }
+        p, dd, li { text-wrap: pretty; }
+        ::selection { background: var(--accent-soft); color: var(--ink); }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+        /* Hero brand lockup: logo plus the visible company name */
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-logo {
+            display: block;
+            width: 64px;
+            height: 64px;
+        }
+
+        .brand-name {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .value-item .value-item-title {
+            font-size: 1.65rem;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            max-width: none;
+            font-family: var(--serif);
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        /* Email CTA: the address opens a new email; a separate button copies it */
+        .email-block {
+            position: relative;
+            display: inline-flex;
+            align-items: stretch;
+            background: var(--card);
+            border-radius: 14px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .email-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px 18px 28px;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--ink);
+            border-radius: 14px 0 0 14px;
+        }
+
+        .email-link .material-symbols-outlined { color: var(--accent); }
+        .email-link:hover { color: var(--accent-dark); }
+
+        .copy-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 56px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 0 14px 14px 0;
+            background: var(--accent-soft);
+            color: var(--accent);
+            cursor: pointer;
+            transition: color 0.2s, background-color 0.2s;
+        }
+
+        .copy-btn:hover { background: #e3e9f8; color: var(--accent-dark); }
+        .email-link:focus-visible, .copy-btn:focus-visible { outline-offset: -3px; }
+        .copy-ok .copy-btn { color: var(--green); }
+
+        .copy-status {
+            position: absolute;
+            right: 0;
+            top: -10px;
+            transform: translateY(-100%);
+            background: rgba(15, 23, 42, 0.92);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 10px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+
+        .copy-ok .copy-status, .copy-failed .copy-status { opacity: 1; }
+
+        .email-hint {
+            font-size: 1rem !important;
+            line-height: 1.55;
+            margin-top: 1rem;
+            max-width: 52ch;
+        }
+
+        .reply-note,
+        .ask .reply-note {
+            font-size: 1rem;
+            color: #dbe3f4;
+            margin-top: 0.85rem;
+        }
+
+        .ask-contact { display: flex; flex-direction: column; align-items: flex-start; }
+        .ask .email-hint { color: #c3cfeb; }
+
+        /* Closing CTA: flat, same blue as the ask panel */
+        .cta-section {
+            background: var(--accent-dark);
+            padding: 3.5rem 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem 0;
+            color: #fff;
+        }
+
+        .cta-section .email-hint { color: #c3cfeb; margin: 1.25rem auto 0; }
+        .cta-section .reply-note { margin-bottom: 0; font-size: 1rem; }
+
+        .cta-people {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: -0.5rem 0 1.75rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .cta-people img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-dark);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+        }
+
+        .cta-people img + img { margin-left: -1.25rem; }
+        .cta-people span { margin-left: 0.25rem; }
+
+        /* Capabilities: a ruled row like the value row, no card surfaces */
+        .capability-row {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .capability {
+            padding: 1.75rem 1.75rem 2rem;
+            border-left: 1px solid var(--line);
+        }
+
+        .capability:first-child { padding-left: 0; border-left: 0; }
+        .capability:last-child { padding-right: 0; }
+
+        .capability-icon {
+            display: block;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .capability-icon svg {
+            width: 48px;
+            height: 48px;
+            overflow: visible;
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .capability h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+            line-height: 1.4;
+        }
+
+        .capability p { color: var(--text); font-size: 1rem; }
+
+        /* Case index: the eight problems, linked */
+        .case-index {
+            max-width: 920px;
+            margin: -1.5rem auto 3rem;
+        }
+
+        .case-index ol {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 2.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .case-index li { border-bottom: 1px solid var(--line); }
+
+        .case-index a {
+            display: flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 0.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .section-title { text-align: center; }
+
+        .solution-card { scroll-margin-top: 1.5rem; }
+
+        .solution-card h3 {
+            font-family: var(--serif);
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            font-size: 1.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Split case with a video: text and link on the left, video on the right */
+        .solution-split > .case-video { grid-row: 1 / span 2; grid-column: 2; }
+        .solution-split > .case-link { grid-column: 1; grid-row: 2; align-self: start; margin-top: 0; }
+
+        /* Photo triggers are real buttons */
+        button.image-gallery-item {
+            display: block;
+            border: 0;
+            padding: 0;
+            background: none;
+            font: inherit;
+            text-align: inherit;
+            border-radius: 14px;
+        }
+
+        .image-gallery-item:focus-visible::after { opacity: 1; }
+
+        /* Video toggle stays reachable while playing, as a small pause button */
+        .case-video.playing .case-video-play {
+            inset: auto 12px 12px auto;
+            width: auto;
+            background: none;
+        }
+
+        .case-video.playing .case-video-play span {
+            width: 44px;
+            height: 44px;
+            font-size: 26px;
+            background: rgba(28, 25, 23, 0.7);
+            box-shadow: none;
+        }
+
+        .case-video.playing .case-video-play:focus-visible { outline-offset: 2px; border-radius: 50%; }
+
+        .couriers-grid { grid-template-columns: repeat(3, 1fr) !important; }
+
+        /* Who we are: founders, then ruled points instead of icon tiles */
+        .trust-section {
+            background: var(--warm-soft);
+            padding: 3.5rem 3rem;
+            border-radius: 20px;
+            border: 1px solid #f0e2cf;
+        }
+
+        .about-head {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 2rem 3rem;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .founders { display: flex; gap: 1.25rem; }
+
+        .founder img {
+            display: block;
+            width: 148px;
+            height: 148px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid #f0e2cf;
+        }
+
+        .founder figcaption {
+            margin-top: 0.6rem;
+            font-weight: 700;
+            color: var(--ink);
+            font-size: 1.1rem;
+        }
+
+        .about-text h2 { margin-bottom: 0.75rem; }
+        .about-text p { font-size: 1.2rem; color: var(--text); max-width: 60ch; }
+        .about-text .about-line { margin-top: 0.75rem; font-weight: 600; color: var(--warm-deep); }
+
+        .trust-items {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 3rem;
+        }
+
+        .trust-item {
+            border-top: 1px solid #ead8bf;
+            padding: 1.25rem 0 1.5rem;
+        }
+
+        .trust-item h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .trust-item p { color: var(--text); font-size: 1.125rem; line-height: 1.6; }
+
+        .lightbox[hidden] { display: none; }
+        .footer-note { margin: 0; }
+
+        @media (max-width: 1024px) {
+            .capability-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .capability:nth-child(3) { padding-left: 0; border-left: 0; }
+            .capability:nth-child(2) { padding-right: 0; }
+            .capability:nth-child(n+3) { border-top: 1px solid var(--line); }
+        }
+
+        @media (max-width: 900px) {
+            .about-head { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .brand { margin-bottom: 1.75rem; }
+            .hero { padding-bottom: 1rem; }
+            .hero-subtitle { margin-bottom: 0.5rem; }
+            .value-item .value-item-title { font-size: 1.45rem; }
+            .hero-logo { width: 52px; height: 52px; }
+            .brand-name { font-size: 1.35rem; }
+            .solution-card h3 { font-size: 1.6rem; }
+            .capability-row { grid-template-columns: 1fr; }
+            .capability, .capability:nth-child(n) { padding: 1.25rem 0 1.4rem; border-left: 0; }
+            .capability + .capability { border-top: 1px solid var(--line); }
+            .case-index ol { grid-template-columns: 1fr; }
+            .case-index { margin-top: -1rem; }
+            .solution-split > .case-video,
+            .solution-split > .case-link { grid-column: 1; grid-row: auto; }
+            .email-link { font-size: 1.1rem; padding: 14px 14px 14px 18px; gap: 10px; }
+            .copy-btn { min-width: 48px; padding: 0 12px; }
+            .cta-section { padding: 2rem 1.25rem; }
+            .cta-people { flex-wrap: wrap; }
+            .trust-section { padding: 2rem 1.25rem; }
+            .founder img { width: 120px; height: 120px; }
+            .trust-items { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 <!-- Lightbox -->
-<div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">
-        <span class="material-symbols-outlined">close</span>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
     </button>
     <div class="lightbox-content">
-        <img id="lightbox-img" src="" alt="">
+        <img id="lightbox-img" alt="">
     </div>
 </div>
 
 <div id="content">
     <div class="container">
-        <!-- Hero Section -->
-        <div class="hero">
-            <img src="images/logo/logo7.png" alt="BKND Software" class="hero-logo" width="96" height="96">
+        <header class="hero">
+            <div class="brand">
+                <img src="images/logo/logo7.svg" alt="" class="hero-logo" width="64" height="64">
+                <span class="brand-name">BKND Software</span>
+            </div>
             <h1>Two developers. No middlemen.</h1>
             <p class="hero-subtitle">
-                We build software that makes warehouse work easier
+                We build software that makes warehouse work easier for US 3PLs, parcel forwarders and fulfillment centers
             </p>
-            <!-- <p class="hero-subtitle">
-                Dependable automation from a small team of developers who know logistics from the inside —
-                because we run it ourselves every day.
-            </p> -->
-        </div>
+        </header>
 
+        <main>
         <!-- What matters to business owners: one ruled row, no cards -->
         <ul class="value-row">
             <li class="value-item">
-                <h2 class="value-item-title">Less manual work</h2>
+                <p class="value-item-title">Less manual work</p>
                 <p>Faster daily operations, fewer mistakes</p>
             </li>
             <li class="value-item">
-                <h2 class="value-item-title">Quick to respond</h2>
-                <p>Talk directly to the developers who build your software</p>
+                <p class="value-item-title">Quick to respond</p>
+                <p>Usually within one business day, from the developers who build your software</p>
             </li>
             <li class="value-item">
-                <h2 class="value-item-title">Lower rates than US&nbsp;<svg class="flag-us" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.00" width="38" height="1.54" fill="#b22234"/><rect y="3.08" width="38" height="1.54" fill="#b22234"/><rect y="6.15" width="38" height="1.54" fill="#b22234"/><rect y="9.23" width="38" height="1.54" fill="#b22234"/><rect y="12.31" width="38" height="1.54" fill="#b22234"/><rect y="15.38" width="38" height="1.54" fill="#b22234"/><rect y="18.46" width="38" height="1.54" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg> teams</h2>
+                <p class="value-item-title">Lower rates than US&nbsp;<svg class="flag-us" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.00" width="38" height="1.54" fill="#b22234"/><rect y="3.08" width="38" height="1.54" fill="#b22234"/><rect y="6.15" width="38" height="1.54" fill="#b22234"/><rect y="9.23" width="38" height="1.54" fill="#b22234"/><rect y="12.31" width="38" height="1.54" fill="#b22234"/><rect y="15.38" width="38" height="1.54" fill="#b22234"/><rect y="18.46" width="38" height="1.54" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg> teams</p>
                 <p>Based in Argentina, working your business hours</p>
             </li>
         </ul>
@@ -1347,19 +1383,27 @@
             <div class="ask-text">
                 <h2>Not sure if automation is worth it for your warehouse?</h2>
                 <p>Tell us how things work today — we’ll look at your process and suggest practical, realistic improvements.</p>
+                <p class="email-hint">Helpful to include: your daily parcel volume, the carriers and software you use, and what is still done by hand.</p>
             </div>
-            <div class="email-block" onclick="copyEmail(event)">
-                <span class="material-symbols-outlined">mail</span>
-                <span class="email-text" id="email">contact@bknd.pro</span>
-                <span id="email-copy-btn" class="material-symbols-outlined copy-btn hide-on-print">content_copy</span>
-                <span class="copy-tooltip" aria-live="polite">Copied</span>
+            <div class="ask-contact">
+            <div class="email-block">
+                <a class="email-link" href="mailto:contact@bknd.pro?subject=Warehouse%20automation&amp;body=Hi%20Artem%20and%20Boris%2C%0D%0A%0D%0AHow%20packages%20move%20through%20our%20warehouse%20today%3A%0D%0A%0D%0ADaily%20parcel%20volume%3A%0D%0ACarriers%20and%20software%20we%20use%3A%0D%0AWhat%20is%20still%20done%20by%20hand%3A%0D%0A">
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                    <span class="email-text">contact@bknd.pro</span>
+                </a>
+                <button class="copy-btn hide-on-print" type="button" onclick="copyEmail(this)" aria-label="Copy email address">
+                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                </button>
+                <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+                <p class="reply-note">We usually reply within one business day</p>
             </div>
         </div>
 
         <!-- Existing components we reuse across projects -->
-        <section class="capabilities">
+        <section class="capabilities" aria-labelledby="proven-title">
             <div class="proven-head">
-                <h2>Start with proven software, not a blank page</h2>
+                <h2 id="proven-title">Start with proven software, not a blank page</h2>
                 <div class="proven-text">
                     <p>
                         We already have working components for warehouse management, fulfillment, carrier integrations,
@@ -1372,8 +1416,8 @@
                 </div>
             </div>
 
-            <div class="capability-grid">
-                <div class="capability-card">
+            <ul class="capability-row">
+                <li class="capability">
                     <span class="capability-icon">
                         <svg viewBox="0 4 48 48" aria-hidden="true">
                             <path class="fill-card" d="M4 40 V23 L24 16 L44 23 V40 Z"/>
@@ -1393,8 +1437,8 @@
                     </span>
                     <h3>WMS &amp; Fulfillment</h3>
                     <p>Receiving, inventory, picking, packing, and client workflows.</p>
-                </div>
-                <div class="capability-card">
+                </li>
+                <li class="capability">
                     <span class="capability-icon">
                         <svg viewBox="0 0 48 48" aria-hidden="true">
                             <g class="ic-speed warm-line">
@@ -1415,8 +1459,8 @@
                     </span>
                     <h3>Carrier &amp; Customs Integrations</h3>
                     <p>Shipping labels, tracking, shipment data, and customs workflows.</p>
-                </div>
-                <div class="capability-card">
+                </li>
+                <li class="capability">
                     <span class="capability-icon">
                         <svg viewBox="0 0 48 48" aria-hidden="true">
                             <line x1="10" y1="34" x2="10" y2="42"/>
@@ -1446,8 +1490,8 @@
                     </span>
                     <h3>Warehouse Equipment</h3>
                     <p>Scanners, scales, dimensioning systems, sorters, and label applicators.</p>
-                </div>
-                <div class="capability-card">
+                </li>
+                <li class="capability">
                     <span class="capability-icon">
                         <svg viewBox="0 0 48 48" aria-hidden="true">
                             <path class="fill-card" d="M11 5 H29 L37 13 V43 H11 Z"/>
@@ -1471,20 +1515,32 @@
                     </span>
                     <h3>Labels, OCR &amp; Reporting</h3>
                     <p>Label generation, data extraction, operational reports, and billing support.</p>
-                </div>
-            </div>
+                </li>
+            </ul>
         </section>
 
         <!-- Solutions with Problem/Solution format -->
-        <section>
-            <h2 style="text-align: center;">Typical warehouse problems we help to solve</h2>
+        <section class="cases" aria-labelledby="cases-title">
+            <h2 id="cases-title" class="section-title">Problems we’ve solved in real warehouses</h2>
             <p class="section-intro">
                 Real projects we’ve built, launched, and still support today
             </p>
 
-            <!-- API Integration -->
-            <div class="solution-card">
-                <h2>Shipping label automation</h2>
+            <nav class="case-index" aria-label="Jump to a project">
+                <ol>
+                    <li><a href="#case-labels">Shipping label automation</a></li>
+                    <li><a href="#case-wms">Custom warehouse management system</a></li>
+                    <li><a href="#case-tsa">TSA compliance management system</a></li>
+                    <li><a href="#case-receiving">Automated receiving and measurements</a></li>
+                    <li><a href="#case-sorting">Parcel sorting automation</a></li>
+                    <li><a href="#case-label-printing">Automatic label printing and verification</a></li>
+                    <li><a href="#case-whatsapp">WhatsApp integration for customer support</a></li>
+                    <li><a href="#case-vision">Machine vision for parcel counting</a></li>
+                </ol>
+            </nav>
+
+            <article class="solution-card" id="case-labels">
+                <h3>Shipping label automation</h3>
                 <dl class="case-details">
                     <div class="case-row">
                         <dt>The problem</dt>
@@ -1501,22 +1557,21 @@
                 </dl>
                 <div class="couriers">
                     <div class="couriers-grid">
-                        <div class="courier"><img src="images/ups.svg" alt="UPS" title="UPS" style="--logo-h: 42px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/fedex.svg" alt="FedEx" title="FedEx" style="--logo-h: 30px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/dhl.svg" alt="DHL" title="DHL" style="--logo-h: 26px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/usps.svg" alt="USPS" title="USPS" style="--logo-h: 24px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/ontrac.png" alt="OnTrac" title="OnTrac" style="--logo-h: 22px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/speedx.png" alt="SpeedX" title="SpeedX" style="--logo-h: 24px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/gofo.png" alt="GoFo" title="GoFo" style="--logo-h: 24px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/uniuni.svg" alt="UniUni" title="UniUni" style="--logo-h: 24px" loading="lazy"/></div>
-                        <div class="courier"><img src="images/shipstation.png" alt="ShipStation" title="ShipStation" style="--logo-h: 24px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/ups.svg" alt="UPS" title="UPS" width="52" height="62" style="--logo-h: 42px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/fedex.svg" alt="FedEx" title="FedEx" width="2300" height="680" style="--logo-h: 30px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/dhl.svg" alt="DHL" title="DHL" width="176" height="39" style="--logo-h: 26px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/usps.svg" alt="USPS" title="USPS" width="2480" height="412" style="--logo-h: 24px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/ontrac.png" alt="OnTrac" title="OnTrac" width="660" height="124" style="--logo-h: 22px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/speedx.png" alt="SpeedX" title="SpeedX" width="348" height="79" style="--logo-h: 24px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/gofo.png" alt="GoFo" title="GoFo" width="230" height="44" style="--logo-h: 24px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/uniuni.svg" alt="UniUni" title="UniUni" width="304" height="72" style="--logo-h: 24px" loading="lazy"/></div>
+                        <div class="courier"><img src="images/shipstation.png" alt="ShipStation" title="ShipStation" width="511" height="87" style="--logo-h: 24px" loading="lazy"/></div>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- WMS -->
-            <div class="solution-card">
-                <h2>Custom warehouse management system</h2>
+            <article class="solution-card" id="case-wms">
+                <h3>Custom warehouse management system</h3>
                 <dl class="case-details">
                     <div class="case-row">
                         <dt>The problem</dt>
@@ -1532,8 +1587,8 @@
                     </div>
                 </dl>
                 <div class="case-video">
-                    <video src="wms/landing.mp4"
-                           muted loop playsinline preload="metadata"
+                    <video src="wms/landing.mp4" poster="wms/poster.webp"
+                           muted loop playsinline preload="none"
                            aria-label="Demo: a package is scanned, weighed and measured, matched to a client, consolidated, and the client is notified automatically"></video>
                     <button class="case-video-play" type="button" aria-label="Play the demo video">
                         <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
@@ -1541,32 +1596,27 @@
                 </div>
                 <a href="/wms/" class="case-link">
                     Learn more
-                    <span class="material-symbols-outlined">arrow_forward</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
-            </div>
+            </article>
 
-            <!-- Compliance Management -->
-            <div class="solution-card solution-split">
+            <article class="solution-card solution-split" id="case-tsa">
                 <div class="solution-text">
-                    <h2>TSA compliance management system</h2>
+                    <h3>TSA compliance management system</h3>
                     <dl class="case-details">
-                        <div class="case-row">
-                            <dt>The problem</dt>
-                            <dd>STAs, IDs, trainings and test results were spread across Excel files, so an expired STA or a missed training could go unnoticed until an inspection.</dd>
-                        </div>
-                        <div class="case-row">
-                            <dt>What we built</dt>
-                            <dd>A web app for employees, STAs, documents and IAC/CCSF trainings.</dd>
-                        </div>
-                        <div class="case-row case-result">
-                            <dt>The result</dt>
-                            <dd>You know ahead of time when documents or trainings are about to expire, and you're always ready for an inspection.</dd>
-                        </div>
-                    </dl>
-                    <a href="https://lnkd.in/p/dZsYaC9y" class="case-link" target="_blank" rel="noopener">
-                        See publication on LinkedIn
-                        <span class="material-symbols-outlined">arrow_forward</span>
-                    </a>
+                    <div class="case-row">
+                        <dt>The problem</dt>
+                        <dd>STAs, IDs, trainings and test results were spread across Excel files, so an expired STA or a missed training could go unnoticed until an inspection.</dd>
+                    </div>
+                    <div class="case-row">
+                        <dt>What we built</dt>
+                        <dd>A web app for employees, STAs, documents and IAC/CCSF trainings.</dd>
+                    </div>
+                    <div class="case-row case-result">
+                        <dt>The result</dt>
+                        <dd>You know ahead of time when documents or trainings are about to expire, and you're always ready for an inspection.</dd>
+                    </div>
+                </dl>
                 </div>
                 <div class="case-video case-video-square">
                     <video src="compliance/demo.mp4" poster="compliance/poster.webp"
@@ -1576,11 +1626,14 @@
                         <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
                     </button>
                 </div>
-            </div>
+                <a href="https://lnkd.in/p/dZsYaC9y" class="case-link" target="_blank" rel="noopener">
+                    See publication on LinkedIn
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+            </article>
 
-            <!-- Receiving Automation -->
-            <div class="solution-card">
-                <h2>Automated receiving and measurements</h2>
+            <article class="solution-card" id="case-receiving">
+                <h3>Automated receiving and measurements</h3>
                 <dl class="case-details">
                     <div class="case-row">
                         <dt>The problem</dt>
@@ -1596,69 +1649,84 @@
                     </div>
                 </dl>
                 <div class="image-gallery">
-                    <div class="image-gallery-item" onclick="openLightbox('images/av900_2.webp', 'Datalogic AV900 Dimensioning System')">
-                        <img src="images/av900_2.webp" alt="Datalogic AV900 Dimensioning System" loading="lazy">
-                    </div>
-                    <div class="image-gallery-item" onclick="openLightbox('images/tld250_2.webp', 'Mettler Toledo TLD 250 Parcel Scale')">
-                        <img src="images/tld250_2.webp" alt="Mettler Toledo TLD 250" loading="lazy" style="object-position: center bottom;">
-                    </div>
-                    <div class="image-gallery-item" onclick="openLightbox('images/sr5000.webp', 'Keyence SR-5000 Barcode Reader')">
-                        <img src="images/sr5000.webp" alt="Keyence SR-5000 Barcode Reader" loading="lazy">
-                    </div>
+                    <button type="button" class="image-gallery-item" data-full="images/av900_2.webp" data-caption="Datalogic AV900 Dimensioning System" aria-label="Enlarge photo: Datalogic AV900 Dimensioning System">
+                        <img src="images/av900_2.webp" alt="Datalogic AV900 Dimensioning System" width="960" height="753" loading="lazy">
+                    </button>
+                    <button type="button" class="image-gallery-item" data-full="images/tld250_2.webp" data-caption="Mettler Toledo TLD 250 Parcel Scale" aria-label="Enlarge photo: Mettler Toledo TLD 250 Parcel Scale">
+                        <img src="images/tld250_2.webp" alt="Mettler Toledo TLD 250" width="377" height="600" loading="lazy" style="object-position: center bottom;">
+                    </button>
+                    <button type="button" class="image-gallery-item" data-full="images/sr5000.webp" data-caption="Keyence SR-5000 Barcode Reader" aria-label="Enlarge photo: Keyence SR-5000 Barcode Reader">
+                        <img src="images/sr5000.webp" alt="Keyence SR-5000 Barcode Reader" width="675" height="1200" loading="lazy">
+                    </button>
                 </div>
-            </div>
+            </article>
 
-            <!-- Sorting Conveyor -->
-            <div class="solution-card solution-split">
+            <article class="solution-card solution-split" id="case-sorting">
                 <div class="solution-text">
-                    <h2>Parcel sorting automation</h2>
+                    <h3>Parcel sorting automation</h3>
                     <dl class="case-details">
-                        <div class="case-row">
-                            <dt>The problem</dt>
-                            <dd>Delayed parcels were sorted manually — slow, error-prone, and physically exhausting for staff.</dd>
-                        </div>
-                        <div class="case-row">
-                            <dt>What we built</dt>
-                            <dd>Software integration for an automated conveyor with routing logic based on parcel data.</dd>
-                        </div>
-                        <div class="case-row case-result">
-                            <dt>The result</dt>
-                            <dd>Sorting runs continuously with minimal supervision and fewer mistakes.</dd>
-                        </div>
-                    </dl>
+                    <div class="case-row">
+                        <dt>The problem</dt>
+                        <dd>Delayed parcels were sorted manually — slow, error-prone, and physically exhausting for staff.</dd>
+                    </div>
+                    <div class="case-row">
+                        <dt>What we built</dt>
+                        <dd>Software integration for an automated conveyor with routing logic based on parcel data.</dd>
+                    </div>
+                    <div class="case-row case-result">
+                        <dt>The result</dt>
+                        <dd>Sorting runs continuously with minimal supervision and fewer mistakes.</dd>
+                    </div>
+                </dl>
                 </div>
-                <div class="image-gallery-item solution-media" onclick="openLightbox('images/vitronic.webp', 'Vitronic Automated Sorting Conveyor')">
-                    <img src="images/vitronic.webp" alt="Vitronic conveyor system" loading="lazy">
-                </div>
-            </div>
+                <button type="button" class="image-gallery-item solution-media" data-full="images/vitronic.webp" data-caption="Vitronic Automated Sorting Conveyor" aria-label="Enlarge photo: Vitronic Automated Sorting Conveyor">
+                        <img src="images/vitronic.webp" alt="Vitronic conveyor system" width="670" height="723" loading="lazy">
+                    </button>
+            </article>
 
-            <!-- Label Applicator -->
-            <div class="solution-card solution-split">
+            <article class="solution-card solution-split" id="case-label-printing">
                 <div class="solution-text">
-                    <h2>Automatic label printing and verification</h2>
+                    <h3>Automatic label printing and verification</h3>
                     <dl class="case-details">
-                        <div class="case-row">
-                            <dt>The problem</dt>
-                            <dd>Manually applied labels lead to unreadable barcodes and carrier rejections.</dd>
-                        </div>
-                        <div class="case-row">
-                            <dt>What we built</dt>
-                            <dd>Integrated automatic label applicator with print verification and warehouse software.</dd>
-                        </div>
-                        <div class="case-row case-result">
-                            <dt>The result</dt>
-                            <dd>Stable label quality and fewer issues with carriers.</dd>
-                        </div>
-                    </dl>
+                    <div class="case-row">
+                        <dt>The problem</dt>
+                        <dd>Manually applied labels lead to unreadable barcodes and carrier rejections.</dd>
+                    </div>
+                    <div class="case-row">
+                        <dt>What we built</dt>
+                        <dd>Integrated automatic label applicator with print verification and warehouse software.</dd>
+                    </div>
+                    <div class="case-row case-result">
+                        <dt>The result</dt>
+                        <dd>Stable label quality and fewer issues with carriers.</dd>
+                    </div>
+                </dl>
                 </div>
-                <div class="image-gallery-item solution-media" onclick="openLightbox('images/panther.webp', 'Panther Automated Label Applicator')">
-                    <img src="images/panther.webp" alt="Panther Label Applicator" loading="lazy">
-                </div>
-            </div>
+                <button type="button" class="image-gallery-item solution-media" data-full="images/panther.webp" data-caption="Panther Automated Label Applicator" aria-label="Enlarge photo: Panther Automated Label Applicator">
+                        <img src="images/panther.webp" alt="Panther Label Applicator" width="720" height="724" loading="lazy">
+                    </button>
+            </article>
 
-            <!-- Machine Vision -->
-            <div class="solution-card">
-                <h2>Machine vision for parcel counting</h2>
+            <article class="solution-card" id="case-whatsapp">
+                <h3>WhatsApp integration for customer support</h3>
+                <dl class="case-details">
+                    <div class="case-row">
+                        <dt>The problem</dt>
+                        <dd>Staff had to search across systems while answering client questions in WhatsApp.</dd>
+                    </div>
+                    <div class="case-row">
+                        <dt>What we built</dt>
+                        <dd>Connected WhatsApp Business API with internal systems so operators see order context instantly.</dd>
+                    </div>
+                    <div class="case-row case-result">
+                        <dt>The result</dt>
+                        <dd>Faster replies, less stress for support staff, and better customer experience.</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="solution-card" id="case-vision">
+                <h3>Machine vision for parcel counting</h3>
                 <dl class="case-details">
                     <div class="case-row">
                         <dt>The problem</dt>
@@ -1674,82 +1742,58 @@
                     </div>
                 </dl>
                 <div class="image-gallery image-wide">
-                    <div class="image-gallery-item" onclick="openLightbox('images/parcel-count-error.webp', 'Two parcels detected in one frame: notification held')">
-                        <img src="images/parcel-count-error.webp" alt="Conveyor camera frame with two detected parcels and a 2 parcels detected warning" loading="lazy">
-                    </div>
+                    <button type="button" class="image-gallery-item" data-full="images/parcel-count-error.webp" data-caption="Two parcels detected in one frame: notification held" aria-label="Enlarge photo: Two parcels detected in one frame: notification held">
+                        <img src="images/parcel-count-error.webp" alt="Conveyor camera frame with two detected parcels and a 2 parcels detected warning" width="1600" height="1000" loading="lazy">
+                    </button>
                 </div>
                 <a href="https://lnkd.in/p/dP35jjzV" class="case-link" target="_blank" rel="noopener">
                     See publication on LinkedIn
-                    <span class="material-symbols-outlined">arrow_forward</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
-            </div>
-
-            <!-- WhatsApp Business -->
-            <div class="solution-card">
-                <h2>WhatsApp integration for customer support</h2>
-                <dl class="case-details">
-                    <div class="case-row">
-                        <dt>The problem</dt>
-                        <dd>Staff had to search across systems while answering client questions in WhatsApp.</dd>
-                    </div>
-                    <div class="case-row">
-                        <dt>What we built</dt>
-                        <dd>Connected WhatsApp Business API with internal systems so operators see order context instantly.</dd>
-                    </div>
-                    <div class="case-row case-result">
-                        <dt>The result</dt>
-                        <dd>Faster replies, less stress for support staff, and better customer experience.</dd>
-                    </div>
-                </dl>
-            </div>
+            </article>
         </section>
 
-        <!-- Trust Section -->
-        <section>
+        <!-- Who we are: the two people you will be writing to -->
+        <section class="about" aria-labelledby="about-title">
             <div class="trust-section">
-                <h2 style="text-align: center;">Who we are and how we work</h2>
-                <p class="section-intro" style="margin-bottom: 0;">
-                    We’re developers who grew up inside a working logistics business. We care about the people
-                    on the warehouse floor as much as the code.
-                </p>
-                <div class="trust-items">
-                    <div class="trust-item">
-                        <div class="trust-icon">
-                            <span class="material-symbols-outlined">verified</span>
-                        </div>
-                        <div class="trust-content">
-                            <h3>Hands-on logistics experience</h3>
-                            <p>We build and support warehouse systems we actually use in daily operations</p>
-                        </div>
+                <div class="about-head">
+                    <div class="founders">
+                        <figure class="founder">
+                            <img src="images/artem.jpeg" alt="Artem" width="580" height="580" loading="lazy">
+                            <figcaption>Artem</figcaption>
+                        </figure>
+                        <figure class="founder">
+                            <img src="images/boris.jpeg" alt="Boris" width="389" height="389" loading="lazy">
+                            <figcaption>Boris</figcaption>
+                        </figure>
                     </div>
-                    <div class="trust-item">
-                        <div class="trust-icon">
-                            <span class="material-symbols-outlined">forum</span>
-                        </div>
-                        <div class="trust-content">
-                            <h3>Small team, direct communication</h3>
-                            <p>You talk directly to the developers — no managers, no layers</p>
-                        </div>
-                    </div>
-                    <div class="trust-item">
-                        <div class="trust-icon">
-                            <span class="material-symbols-outlined">handshake</span>
-                        </div>
-                        <div class="trust-content">
-                            <h3>Fair, transparent pricing</h3>
-                            <p>We aim for long-term partnerships, not one-off projects</p>
-                        </div>
-                    </div>
-                    <div class="trust-item">
-                        <div class="trust-icon">
-                            <span class="material-symbols-outlined">support_agent</span>
-                        </div>
-                        <div class="trust-content">
-                            <h3>We stay involved after launch</h3>
-                            <p>Bug fixes, small improvements, and support when something breaks</p>
-                        </div>
+                    <div class="about-text">
+                        <h2 id="about-title">Who we are and how we work</h2>
+                        <p>
+                            We’re developers who grew up inside a working logistics business. We care about the people
+                            on the warehouse floor as much as the code.
+                        </p>
+                        <p class="about-line">We write the code and pick up the phone.</p>
                     </div>
                 </div>
+                <ul class="trust-items">
+                    <li class="trust-item">
+                        <h3>Hands-on logistics experience</h3>
+                        <p>We build and support warehouse systems that run in daily operations</p>
+                    </li>
+                    <li class="trust-item">
+                        <h3>Small team, direct communication</h3>
+                        <p>You talk directly to the developers — no managers, no layers</p>
+                    </li>
+                    <li class="trust-item">
+                        <h3>Long-term partnerships</h3>
+                        <p>Not one-off projects: we keep working with you as your operation grows</p>
+                    </li>
+                    <li class="trust-item">
+                        <h3>We stay involved after launch</h3>
+                        <p>Bug fixes, small improvements, and support when something breaks</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -1757,16 +1801,25 @@
         <div class="cta-section">
             <h2>Is something in your warehouse slowing you down?</h2>
             <p>Send us a few lines about it. We’ll reply personally and tell you honestly whether we can help.</p>
-            <div class="email-block" onclick="copyEmail(event)">
-                <span class="material-symbols-outlined">mail</span>
-                <span class="email-text">contact@bknd.pro</span>
-                <span class="material-symbols-outlined copy-btn hide-on-print">content_copy</span>
-                <span class="copy-tooltip" aria-live="polite">Copied</span>
+            <div class="cta-people">
+                <img src="images/artem.jpeg" alt="" width="48" height="48" loading="lazy">
+                <img src="images/boris.jpeg" alt="" width="48" height="48" loading="lazy">
+                <span>You’ll be writing to Artem and Boris</span>
             </div>
-            <p style="margin-top: 1.5rem; margin-bottom: 0; font-size: 1rem;">
-                We usually reply within one business day
-            </p>
+            <div class="email-block">
+                <a class="email-link" href="mailto:contact@bknd.pro?subject=Warehouse%20automation&amp;body=Hi%20Artem%20and%20Boris%2C%0D%0A%0D%0AHow%20packages%20move%20through%20our%20warehouse%20today%3A%0D%0A%0D%0ADaily%20parcel%20volume%3A%0D%0ACarriers%20and%20software%20we%20use%3A%0D%0AWhat%20is%20still%20done%20by%20hand%3A%0D%0A">
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                    <span class="email-text">contact@bknd.pro</span>
+                </a>
+                <button class="copy-btn hide-on-print" type="button" onclick="copyEmail(this)" aria-label="Copy email address">
+                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                </button>
+                <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="email-hint">Helpful to include: your daily parcel volume, the carriers and software you use, and what is still done by hand.</p>
+            <p class="reply-note">We usually reply within one business day</p>
         </div>
+        </main>
 
     </div>
 </div>
@@ -1776,7 +1829,7 @@
         <ul class="footer-contacts">
             <li>
                 <a href="mailto:contact@bknd.pro">
-                    <span class="material-symbols-outlined">mail</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span>
                     contact@bknd.pro
                 </a>
             </li>
@@ -1796,7 +1849,8 @@
                     YouTube
                 </a>
             </li>
-        </ul>        
+        </ul>
+        <p class="footer-note">BKND Software · Argentina · © 2026</p>
     </div>
 </footer>
 
